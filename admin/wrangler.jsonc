@@ -2,21 +2,33 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "aka-admin",
 	"main": ".svelte-kit/cloudflare/_worker.js",
+	"workers_dev": false,
 	"compatibility_date": "2026-04-01",
 	"compatibility_flags": ["nodejs_compat", "nodejs_als"],
-	"assets": {
-		"binding": "ASSETS",
-		"directory": ".svelte-kit/cloudflare"
-	},
 	"observability": {
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
 	"d1_databases": [
 		{
 			"binding": "aka",
-			"database_name": "aka",
-			"database_id": "..."
+			"database_name": "aka-local",
+			"database_id": "local"
 		}
-	]
+	],
+	"env": {
+		"production": {
+			"d1_databases": [
+				{
+					"binding": "aka",
+					"database_name": "aka",
+					"database_id": "__D1_DATABASE_ID__"
+				}
+			]
+		}
+	}
 }
