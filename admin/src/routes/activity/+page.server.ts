@@ -60,8 +60,8 @@ export const load: PageServerLoad = async ({ platform, url }) => {
 	const totalEvents = countResult?.total ?? 0;
 	const { currentPage, totalPages, offset, limit } = paginate(
 		getRequestedPage(url),
-		totalEvents,
-		PAGE_SIZE
+		PAGE_SIZE,
+		totalEvents
 	);
 
 	const events = await db
