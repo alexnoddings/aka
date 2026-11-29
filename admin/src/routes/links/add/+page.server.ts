@@ -1,5 +1,10 @@
 import { type Actions, fail, redirect } from '@sveltejs/kit';
-import { getExistingSlugId, getForm, validateForm } from '$/routes/links/validation';
+import {
+	type FormErrors,
+	getExistingSlugId,
+	getForm,
+	validateForm
+} from '$/routes/links/validation';
 import { generateId } from '$lib/id';
 import { getDb } from '$/lib/server/db';
 
@@ -20,11 +25,8 @@ export const actions = {
 		if (publicSlug) {
 			const existingSlug = await getExistingSlugId(form.slug, db);
 			if (existingSlug) {
-				return fail(400, {
-					...form,
-					publicSlug,
-					errors: { slug: 'A link already exists with this slug' }
-				});
+				const slugErrors: FormErrors = { slug: 'A link already exists with this slug' };
+				return fail(400, { ...form, publicSlug, errors: slugErrors });
 			}
 		}
 

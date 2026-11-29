@@ -7,7 +7,8 @@ type Form = {
 	notes: string;
 };
 
-type FormErrors = {
+export type FormErrors = {
+	id?: string;
 	slug?: string;
 	destination?: string;
 	notes?: string;

@@ -6,7 +6,8 @@ export type CampaignForm = {
 	notes: string;
 };
 
-type CampaignFormErrors = {
+export type CampaignFormErrors = {
+	id?: string;
 	name?: string;
 	notes?: string;
 };

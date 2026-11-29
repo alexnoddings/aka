@@ -1,6 +1,7 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import {
+	type CampaignFormErrors,
 	campaignIdExists,
 	getCampaignForm,
 	validateCampaignForm
@@ -22,12 +23,14 @@ export const actions = {
 	default: async ({ request, platform, params }) => {
 		const db = getDb(platform);
 
-		if (!(await campaignIdExists(params.id, db))) {
-			return fail(404, { errors: { id: 'Campaign not found' } });
-		}
-
 		const data = await request.formData();
 		const form = getCampaignForm(data);
+
+		if (!(await campaignIdExists(params.id, db))) {
+			const notFoundErrors: CampaignFormErrors = { id: 'Campaign not found' };
+			return fail(404, { ...form, errors: notFoundErrors });
+		}
+
 		const errors = validateCampaignForm(form);
 		if (errors) return fail(400, { ...form, errors });
 

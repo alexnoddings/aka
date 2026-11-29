@@ -1,6 +1,12 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
-import { getExistingSlugId, getForm, idExists, validateForm } from '$/routes/links/validation';
+import {
+	type FormErrors,
+	getExistingSlugId,
+	getForm,
+	idExists,
+	validateForm
+} from '$/routes/links/validation';
 import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ params, platform }) => {
@@ -33,7 +39,8 @@ export const actions = {
 		if (!publicSlug) form.slug = '';
 
 		if (!(await idExists(id, db))) {
-			return fail(404, { ...form, publicSlug, errors: { id: 'Link not found' } });
+			const notFoundErrors: FormErrors = { id: 'Link not found' };
+			return fail(404, { ...form, publicSlug, errors: notFoundErrors });
 		}
 
 		const errors = await validateForm(form, db);
@@ -44,11 +51,8 @@ export const actions = {
 		if (publicSlug) {
 			const existingSlug = await getExistingSlugId(form.slug, db);
 			if (existingSlug && existingSlug !== id) {
-				return fail(400, {
-					...form,
-					publicSlug,
-					errors: { slug: 'A different link already exists with this slug' }
-				});
+				const slugErrors: FormErrors = { slug: 'A different link already exists with this slug' };
+				return fail(400, { ...form, publicSlug, errors: slugErrors });
 			}
 		}
 
