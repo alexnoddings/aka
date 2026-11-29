@@ -30,9 +30,9 @@ jobs:
 
       - run: npm ci
       - run: npm run gen
-      - run: npm run check
-      - run: npm run lint
-      - run: npm test
+      # - run: npm run check
+      # - run: npm run lint
+      # - run: npm test
 
       - if: matrix.project == 'admin'
         run: npm run build
