@@ -41,18 +41,14 @@ architecture-beta
 
 ### First-time setup
 
-Web needs a `wrangler.jsonc` file, based on the `wrangler.jsonc.example` file.
-
 ```bash
 cd web
 npm install
 # init:
-# - sets up local D1 database schema
 # - generates TS types
+# - applies migrations to the local D1 database
 npm run init
 ```
-
-Admin also needs a `wrangler.jsonc` file, based on the `wrangler.jsonc.example` file.
 
 ```bash
 cd admin
@@ -79,3 +75,22 @@ Admin is hosted locally at http://localhost:8778/.
 cd admin
 npm run dev
 ```
+
+### Checks and tests
+
+The CI runs the following checks on every push and pull request:
+
+```bash
+npm run check  # type check
+npm run lint   # prettier and eslint
+npm test       # vitest
+```
+
+### Migrations
+
+Migrations live in `migrations/` and are applied in filename order by `wrangler d1 migrations apply`.
+
+- Locally, run `npm run migrate` in `web`
+- Deployed databases are migrated by the deploy workflow, before the workers deploy
+
+To add a migration, add the next numbered `.sql` file to `migrations/`.
