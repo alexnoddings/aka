@@ -23,7 +23,15 @@ export const load = (async ({ platform }) => {
 		.bind(dayMin.toISOString(), monthMin.toISOString())
 		.first<Data>();
 
-	return data;
+	return (
+		data ?? {
+			enabledLinkCount: 0,
+			disabledLinkCount: 0,
+			dayVisitorCount: 0,
+			monthVisitorCount: 0,
+			lifetimeVisitorCount: 0
+		}
+	);
 }) satisfies PageServerLoad;
 
 type Data = {
