@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { ActionData } from './$types';
 	import { campaignConstraints } from '$/routes/campaigns/campaignConstraints';
 
@@ -48,7 +49,7 @@
 
 		<div class="button-group">
 			<button class="button button--primary button-lg" type="submit">Add</button>
-			<a href="/campaigns" class="button button--text button-lg">Cancel</a>
+			<a href={resolve('/campaigns')} class="button button--text button-lg">Cancel</a>
 		</div>
 	</form>
 </div>

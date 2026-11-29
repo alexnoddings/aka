@@ -11,12 +11,14 @@
 {#if totalPages > 1}
 	<div class="card__footer pagination">
 		{#if currentPage > 1}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- query-only href, relative to the current page -->
 			<a href={href(currentPage - 1)} class="button button--secondary">Previous</a>
 		{:else}
 			<span class="button button--secondary button--disabled" aria-disabled="true">Previous</span>
 		{/if}
 		<span class="pagination__info">Page {currentPage} of {totalPages}</span>
 		{#if currentPage < totalPages}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- query-only href, relative to the current page -->
 			<a href={href(currentPage + 1)} class="button button--secondary">Next</a>
 		{:else}
 			<span class="button button--secondary button--disabled" aria-disabled="true">Next</span>

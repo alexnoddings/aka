@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import { makeDateRelativeLong } from '$lib/format';
 	import OcticonLocation from '$/icons/OcticonLocation.svelte';
@@ -23,7 +24,7 @@
 		<div class="page-header"><h1 class="page-title">Campaign link</h1></div>
 		<div class="surface surface--content">
 			<p class="error">Campaign link not found</p>
-			<a href="/campaigns" class="link link--info">Back to campaigns</a>
+			<a href={resolve('/campaigns')} class="link link--info">Back to campaigns</a>
 		</div>
 	</div>
 {:else}
@@ -35,17 +36,23 @@
 			<span class="spacer"></span>
 			{#if data.campaignLink.isActive}
 				<a
-					href="/campaigns/{data.campaignLink.campaignId}/links/{data.campaignLink.id}/disable"
+					href={resolve('/campaigns/[id]/links/[clid]/disable', {
+						id: data.campaignLink.campaignId,
+						clid: data.campaignLink.id
+					})}
 					class="button button--danger button-lg">Disable</a
 				>
 			{:else}
 				<a
-					href="/campaigns/{data.campaignLink.campaignId}/links/{data.campaignLink.id}/enable"
+					href={resolve('/campaigns/[id]/links/[clid]/enable', {
+						id: data.campaignLink.campaignId,
+						clid: data.campaignLink.id
+					})}
 					class="button button--secondary button-lg">Enable</a
 				>
 			{/if}
 			<a
-				href="/campaigns/{data.campaignLink.campaignId}"
+				href={resolve('/campaigns/[id]', { id: data.campaignLink.campaignId })}
 				class="button button--secondary button-lg"
 			>
 				Back to {data.campaignLink.campaignName}
@@ -60,7 +67,7 @@
 			</div>
 			<div class="info-row">
 				<span class="info-label">Destination</span>
-				<a href={data.campaignLink.destinationUrl} class="link"
+				<a href={data.campaignLink.destinationUrl} rel="external" class="link"
 					>{data.campaignLink.destinationUrl}</a
 				>
 			</div>

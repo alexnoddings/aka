@@ -1,12 +1,14 @@
 <script lang="ts">
-	import type { ActionData, PageData } from './$types';
+	import { resolve } from '$app/paths';
+	import type { ActionData, PageData, PageProps } from './$types';
 	import { campaignConstraints } from '$/routes/campaigns/campaignConstraints';
 
 	interface Props {
 		data: PageData;
+		params: PageProps['params'];
 		form: ActionData;
 	}
-	let { data, form = $bindable() }: Props = $props();
+	let { data, params, form = $bindable() }: Props = $props();
 </script>
 
 <svelte:head>
@@ -47,7 +49,9 @@
 
 		<div class="button-group">
 			<button class="button button--primary button-lg" type="submit">Save</button>
-			<a href="/campaigns/{data.campaign?.id}" class="button button--text button-lg">Cancel</a>
+			<a href={resolve('/campaigns/[id]', { id: params.id })} class="button button--text button-lg"
+				>Cancel</a
+			>
 		</div>
 	</form>
 </div>

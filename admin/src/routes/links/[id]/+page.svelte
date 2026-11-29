@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import { makeDateRelativeLong } from '$lib/format';
 	import OcticonLocation from '$/icons/OcticonLocation.svelte';
@@ -27,7 +28,7 @@
 		</div>
 		<div class="surface surface--content">
 			<p class="error">Link not found</p>
-			<a href="/links" class="link link--info">Back to links</a>
+			<a href={resolve('/links')} class="link link--info">Back to links</a>
 		</div>
 	</div>
 {:else}
@@ -44,7 +45,7 @@
 				analytics
 			</h1>
 			<span class="spacer"></span>
-			<a href="/links" class="button button-lg button--secondary">Back to links</a>
+			<a href={resolve('/links')} class="button button-lg button--secondary">Back to links</a>
 		</div>
 
 		<div class="card">

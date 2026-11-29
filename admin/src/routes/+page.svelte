@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import OcticonLink from '$/icons/OcticonLink.svelte';
 	import OcticonPulse from '$/icons/OcticonPulse.svelte';
@@ -27,7 +28,7 @@
 					<OcticonLink />
 				</div>
 				<div class="card__title">
-					<a href="/links" class="link">
+					<a href={resolve('/links')} class="link">
 						Links
 						<OcticonChevronRight />
 					</a>
@@ -60,7 +61,7 @@
 					<OcticonPulse />
 				</div>
 				<div class="card__title">
-					<a href="/activity" class="link">
+					<a href={resolve('/activity')} class="link">
 						Activity
 						<OcticonChevronRight />
 					</a>

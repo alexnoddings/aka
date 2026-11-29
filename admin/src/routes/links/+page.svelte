@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import OcticonPeople from '$/icons/OcticonPeople.svelte';
 	import OcticonPulse from '$/icons/OcticonPulse.svelte';
@@ -23,7 +24,7 @@
 	<div class="page-header">
 		<h1 class="page-title">Links</h1>
 		<span class="spacer"></span>
-		<a href="/links/add" class="button button--primary">
+		<a href={resolve('/links/add')} class="button button--primary">
 			<OcticonPlus />
 			Add
 		</a>
@@ -45,7 +46,7 @@
 						{/if}
 					</div>
 					<div>
-						<a href="/links/{link.id}" class="link">
+						<a href={resolve('/links/[id]', { id: link.id })} class="link">
 							{#if link.slug === null}
 								<div class="link-item__slug link-item__slug--default">no vanity link</div>
 							{:else if link.slug.length === 0}
@@ -55,18 +56,29 @@
 							{/if}
 							<OcticonChevronRight />
 						</a>
-						<a href={link.destinationUrl} class="link link-item__destination">
+						<a href={link.destinationUrl} rel="external" class="link link-item__destination">
 							{link.destinationUrl}
 						</a>
 					</div>
 					<span class="spacer"></span>
-					<a href="/links/{link.id}/edit" class="link link--info link-item__action"> Edit </a>
+					<a
+						href={resolve('/links/[id]/edit', { id: link.id })}
+						class="link link--info link-item__action"
+					>
+						Edit
+					</a>
 					{#if link.active}
-						<a href="/links/{link.id}/disable" class="link link--danger link-item__action">
+						<a
+							href={resolve('/links/[id]/disable', { id: link.id })}
+							class="link link--danger link-item__action"
+						>
 							Disable
 						</a>
 					{:else}
-						<a href="/links/{link.id}/enable" class="link link--danger link-item__action">
+						<a
+							href={resolve('/links/[id]/enable', { id: link.id })}
+							class="link link--danger link-item__action"
+						>
 							Enable
 						</a>
 					{/if}

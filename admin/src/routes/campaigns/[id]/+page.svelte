@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import OcticonPeople from '$/icons/OcticonPeople.svelte';
 	import OcticonPulse from '$/icons/OcticonPulse.svelte';
@@ -33,7 +34,7 @@
 		<div class="page-header"><h1 class="page-title">Campaign</h1></div>
 		<div class="surface surface--content">
 			<p class="error">Campaign not found</p>
-			<a href="/campaigns" class="link link--info">Back to campaigns</a>
+			<a href={resolve('/campaigns')} class="link link--info">Back to campaigns</a>
 		</div>
 	</div>
 {:else}
@@ -41,23 +42,26 @@
 		<div class="page-header">
 			<h1 class="page-title">{data.campaign.name}</h1>
 			<span class="spacer"></span>
-			<a href="/campaigns/{data.campaign.id}/edit" class="button button--secondary button-lg"
-				>Edit</a
+			<a
+				href={resolve('/campaigns/[id]/edit', { id: data.campaign.id })}
+				class="button button--secondary button-lg">Edit</a
 			>
 			<a
-				href="/campaigns/{data.campaign.id}/clear-activity"
+				href={resolve('/campaigns/[id]/clear-activity', { id: data.campaign.id })}
 				class="button button--secondary button-lg">Clear recent activity</a
 			>
 			{#if data.campaign.isActive}
-				<a href="/campaigns/{data.campaign.id}/disable" class="button button--danger button-lg"
-					>Disable</a
+				<a
+					href={resolve('/campaigns/[id]/disable', { id: data.campaign.id })}
+					class="button button--danger button-lg">Disable</a
 				>
 			{:else}
-				<a href="/campaigns/{data.campaign.id}/enable" class="button button--secondary button-lg"
-					>Enable</a
+				<a
+					href={resolve('/campaigns/[id]/enable', { id: data.campaign.id })}
+					class="button button--secondary button-lg">Enable</a
 				>
 			{/if}
-			<a href="/campaigns" class="button button--secondary button-lg">Back</a>
+			<a href={resolve('/campaigns')} class="button button--secondary button-lg">Back</a>
 		</div>
 
 		{#if data.campaign.notes}
@@ -95,7 +99,10 @@
 			<button type="button" class="button button--secondary" onclick={() => exportDialog?.open()}>
 				Export JSON
 			</button>
-			<a href="/campaigns/{data.campaign.id}/links/add" class="button button--primary">
+			<a
+				href={resolve('/campaigns/[id]/links/add', { id: data.campaign.id })}
+				class="button button--primary"
+			>
 				<OcticonPlus />
 				Add links
 			</a>
@@ -119,7 +126,13 @@
 							</div>
 							<div>
 								<div class="cl-item__slug-row">
-									<a href="/campaigns/{data.campaign.id}/links/{cl.id}" class="link cl-item__slug">
+									<a
+										href={resolve('/campaigns/[id]/links/[clid]', {
+											id: data.campaign.id,
+											clid: cl.id
+										})}
+										class="link cl-item__slug"
+									>
 										{cl.slug}
 										{#if cl.linkSlug}
 											<span class="cl-item__link-slug">
@@ -130,19 +143,25 @@
 									</a>
 									<CopySlug slug={cl.slug} />
 								</div>
-								<a href={cl.destinationUrl} class="link cl-item__destination">
+								<a href={cl.destinationUrl} rel="external" class="link cl-item__destination">
 									{cl.destinationUrl}
 								</a>
 							</div>
 							<span class="spacer"></span>
 							{#if cl.isActive}
 								<a
-									href="/campaigns/{data.campaign.id}/links/{cl.id}/disable"
+									href={resolve('/campaigns/[id]/links/[clid]/disable', {
+										id: data.campaign.id,
+										clid: cl.id
+									})}
 									class="link link--danger cl-item__action">Disable</a
 								>
 							{:else}
 								<a
-									href="/campaigns/{data.campaign.id}/links/{cl.id}/enable"
+									href={resolve('/campaigns/[id]/links/[clid]/enable', {
+										id: data.campaign.id,
+										clid: cl.id
+									})}
 									class="link link--danger cl-item__action">Enable</a
 								>
 							{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { ActionData } from './$types';
 	import { linkConstraints } from '$/routes/links/linkConstraints';
 
@@ -80,7 +81,7 @@
 
 		<div class="button-group">
 			<button class="button button--primary button-lg" type="submit"> Add </button>
-			<a href="/links" class="button button--text button-lg"> Cancel </a>
+			<a href={resolve('/links')} class="button button--text button-lg"> Cancel </a>
 		</div>
 	</form>
 </div>

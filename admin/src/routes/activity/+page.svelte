@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import { makeDateRelativeLong } from '$lib/format';
 	import Pagination from '$/components/Pagination.svelte';
@@ -95,7 +96,7 @@
 		<div class="button-group">
 			<button type="submit" class="button button--primary">Apply filters</button>
 			{#if hasActiveFilters}
-				<a href="/activity" class="button button--text">Clear filters</a>
+				<a href={resolve('/activity')} class="button button--text">Clear filters</a>
 			{/if}
 		</div>
 	</form>

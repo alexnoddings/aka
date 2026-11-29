@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';
 
 	interface Props {
@@ -35,12 +36,14 @@
 	{#if !data.campaign}
 		<div class="surface surface--content">
 			<p class="error">Campaign not found</p>
-			<a href="/campaigns" class="link link--info">Back to campaigns</a>
+			<a href={resolve('/campaigns')} class="link link--info">Back to campaigns</a>
 		</div>
 	{:else if data.availableLinks.length === 0}
 		<div class="surface surface--content">
 			<p>All active core links are already in this campaign.</p>
-			<a href="/campaigns/{data.campaign.id}" class="link link--info">Back to campaign</a>
+			<a href={resolve('/campaigns/[id]', { id: data.campaign.id })} class="link link--info"
+				>Back to campaign</a
+			>
 		</div>
 	{:else}
 		<form method="post">
@@ -90,7 +93,10 @@
 				>
 					{addLabel(selectedIds.length)}
 				</button>
-				<a href="/campaigns/{data.campaign.id}" class="button button--text button-lg">Cancel</a>
+				<a
+					href={resolve('/campaigns/[id]', { id: data.campaign.id })}
+					class="button button--text button-lg">Cancel</a
+				>
 			</div>
 		</form>
 	{/if}

@@ -1,9 +1,11 @@
 <script lang="ts">
-	import type { PageData } from './$types';
+	import { resolve } from '$app/paths';
+	import type { PageData, PageProps } from './$types';
 	interface Props {
 		data: PageData;
+		params: PageProps['params'];
 	}
-	let { data }: Props = $props();
+	let { data, params }: Props = $props();
 </script>
 
 <svelte:head><title>Enable campaign link | aka</title></svelte:head>
@@ -20,7 +22,7 @@
 			<button class="button button--primary button-lg" type="submit">Enable</button>
 		</form>
 		<a
-			href="/campaigns/{data.campaignLink?.campaignId}/links/{data.campaignLink?.id}"
+			href={resolve('/campaigns/[id]/links/[clid]', { id: params.id, clid: params.clid })}
 			class="button button--text button-lg">Cancel</a
 		>
 	</div>

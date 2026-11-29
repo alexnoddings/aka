@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';
 	import { linkConstraints } from '$/routes/links/linkConstraints';
 	import { untrack } from 'svelte';
@@ -36,7 +37,7 @@
 	{#if !data.link}
 		<div class="surface surface--content">
 			<p class="error">Link not found</p>
-			<a href="/links" class="link link--info">Back to links</a>
+			<a href={resolve('/links')} class="link link--info">Back to links</a>
 		</div>
 	{:else}
 		<form method="post">
@@ -105,7 +106,9 @@
 
 			<div class="button-group">
 				<button class="button button--primary button-lg" type="submit">Save</button>
-				<a href="/links/{data.link.id}" class="button button--text button-lg">Cancel</a>
+				<a href={resolve('/links/[id]', { id: data.link.id })} class="button button--text button-lg"
+					>Cancel</a
+				>
 			</div>
 		</form>
 	{/if}

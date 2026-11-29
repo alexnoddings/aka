@@ -14,17 +14,17 @@
 	</a>
 	<nav>
 		<a
-			href="/links"
+			href={resolve('/links')}
 			class="nav-link"
 			class:nav-link--active={$page.url.pathname.startsWith('/links')}>Links</a
 		>
 		<a
-			href="/campaigns"
+			href={resolve('/campaigns')}
 			class="nav-link"
 			class:nav-link--active={$page.url.pathname.startsWith('/campaigns')}>Campaigns</a
 		>
 		<a
-			href="/activity"
+			href={resolve('/activity')}
 			class="nav-link"
 			class:nav-link--active={$page.url.pathname.startsWith('/activity')}>Activity</a
 		>

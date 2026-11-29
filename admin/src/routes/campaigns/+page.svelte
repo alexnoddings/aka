@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	import OcticonPlus from '$/icons/OcticonPlus.svelte';
 	import OcticonPeople from '$/icons/OcticonPeople.svelte';
@@ -22,7 +23,7 @@
 	<div class="page-header">
 		<h1 class="page-title">Campaigns</h1>
 		<span class="spacer"></span>
-		<a href="/campaigns/add" class="button button--primary">
+		<a href={resolve('/campaigns/add')} class="button button--primary">
 			<OcticonPlus />
 			Add
 		</a>
@@ -45,14 +46,18 @@
 							{/if}
 						</div>
 						<div>
-							<a href="/campaigns/{campaign.id}" class="link campaign-item__name">
+							<a
+								href={resolve('/campaigns/[id]', { id: campaign.id })}
+								class="link campaign-item__name"
+							>
 								{campaign.name}
 								<OcticonChevronRight />
 							</a>
 						</div>
 						<span class="spacer"></span>
-						<a href="/campaigns/{campaign.id}/edit" class="link link--info campaign-item__action"
-							>Edit</a
+						<a
+							href={resolve('/campaigns/[id]/edit', { id: campaign.id })}
+							class="link link--info campaign-item__action">Edit</a
 						>
 					</div>
 					<div class="card__footer campaign-card__footer">

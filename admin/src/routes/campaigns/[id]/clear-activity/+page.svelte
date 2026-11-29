@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 	interface Props {
 		data: PageData;
@@ -15,7 +16,7 @@
 	{#if !data.campaign}
 		<div class="surface surface--content">
 			<p class="error">Campaign not found</p>
-			<a href="/campaigns" class="link link--info">Back to campaigns</a>
+			<a href={resolve('/campaigns')} class="link link--info">Back to campaigns</a>
 		</div>
 	{:else}
 		<div class="surface surface--content">
@@ -32,7 +33,10 @@
 			<form method="post">
 				<button class="button button--danger button-lg" type="submit">Clear activity</button>
 			</form>
-			<a href="/campaigns/{data.campaign.id}" class="button button--text button-lg">Cancel</a>
+			<a
+				href={resolve('/campaigns/[id]', { id: data.campaign.id })}
+				class="button button--text button-lg">Cancel</a
+			>
 		</div>
 	{/if}
 </div>
