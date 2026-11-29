@@ -9,7 +9,7 @@ export default {
 			console.error('Unhandled error', error);
 			return Response.json({ error: 'Internal server error' }, { status: 500 });
 		}
-	}
+	},
 
 	async scheduled(controller, env): Promise<void> {
 		const deleted = await deleteOldRedirectEvents(env, new Date(controller.scheduledTime));
