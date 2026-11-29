@@ -5,6 +5,7 @@
 	import OcticonClock from '$/icons/OcticonClock.svelte';
 	import OcticonChevronRight from '$/icons/OcticonChevronRight.svelte';
 	import OcticonChevronDown from '$/icons/OcticonChevronDown.svelte';
+	import Pagination from '$/components/Pagination.svelte';
 
 	interface Props {
 		data: PageData;
@@ -116,23 +117,7 @@
 					{/each}
 				{/if}
 			</div>
-			{#if data.totalPages > 1}
-				<div class="card__footer pagination">
-					{#if data.currentPage > 1}
-						<a href="?page={data.currentPage - 1}" class="button button--secondary">Previous</a>
-					{:else}
-						<span class="button button--secondary button--disabled" aria-disabled="true"
-							>Previous</span
-						>
-					{/if}
-					<span class="pagination__info">Page {data.currentPage} of {data.totalPages}</span>
-					{#if data.currentPage < data.totalPages}
-						<a href="?page={data.currentPage + 1}" class="button button--secondary">Next</a>
-					{:else}
-						<span class="button button--secondary button--disabled" aria-disabled="true">Next</span>
-					{/if}
-				</div>
-			{/if}
+			<Pagination currentPage={data.currentPage} totalPages={data.totalPages} />
 		</div>
 	</div>
 {/if}
@@ -220,21 +205,5 @@
 		color: var(--color-text-muted);
 		text-align: center;
 		padding-block: calc(var(--spacing) * 4);
-	}
-
-	.pagination {
-		justify-content: center;
-		gap: calc(var(--spacing) * 4);
-	}
-
-	.pagination__info {
-		color: var(--color-text-muted);
-		align-self: center;
-	}
-
-	.button--disabled {
-		opacity: 0.4;
-		cursor: not-allowed;
-		pointer-events: none;
 	}
 </style>

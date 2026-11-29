@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
+import { getRequestedPage, paginate } from '$lib/server/pagination';
 
 const PAGE_SIZE = 35;
 
@@ -21,19 +22,17 @@ export const load: PageServerLoad = async ({ platform, params, url }) => {
 
 	if (!campaignLink) return { campaignLink: undefined };
 
-	const pageStr = url.searchParams.get('page') ?? '1';
-	const pageInt = parseInt(pageStr, 10);
-	const page = Math.max(1, isNaN(pageInt) ? 1 : pageInt);
-
 	const countResult = await db
 		.prepare(`SELECT COUNT(*) AS total FROM redirect_events WHERE campaign_link_id = ?`)
 		.bind(params.clid)
 		.first<{ total: number }>();
 
 	const totalEvents = countResult?.total ?? 0;
-	const totalPages = Math.max(1, Math.ceil(totalEvents / PAGE_SIZE));
-	const currentPage = Math.min(page, totalPages);
-	const offset = (currentPage - 1) * PAGE_SIZE;
+	const { currentPage, totalPages, offset, limit } = paginate(
+		getRequestedPage(url),
+		totalEvents,
+		PAGE_SIZE
+	);
 
 	const events = await db
 		.prepare(
@@ -47,7 +46,7 @@ export const load: PageServerLoad = async ({ platform, params, url }) => {
             ORDER BY requested_at DESC
             LIMIT ? OFFSET ?`
 		)
-		.bind(params.clid, PAGE_SIZE, offset)
+		.bind(params.clid, limit, offset)
 		.all<RedirectEvent>();
 
 	return { campaignLink, events: events.results!, currentPage, totalPages, totalEvents };

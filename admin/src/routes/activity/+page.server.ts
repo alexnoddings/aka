@@ -1,45 +1,46 @@
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
+import { getRequestedPage, paginate } from '$lib/server/pagination';
 
 const PAGE_SIZE = 35;
 
 export const load: PageServerLoad = async ({ platform, url }) => {
 	const db = getDb(platform);
 
-	const filterLinkId = url.searchParams.get('linkId') || null;
-	const filterSource = url.searchParams.get('utmSource') || null;
-	const filterMedium = url.searchParams.get('utmMedium') || null;
-	const filterCampaign = url.searchParams.get('utmCampaign') || null;
-	const filterTerm = url.searchParams.get('utmTerm') || null;
-	const filterContent = url.searchParams.get('utmContent') || null;
-
-	const pageStr = url.searchParams.get('page') ?? '1';
-	const pageInt = parseInt(pageStr, 10);
-	const page = Math.max(1, isNaN(pageInt) ? 1 : pageInt);
-
 	const conditions: string[] = [];
 	const bindings: (string | number)[] = [];
 
+	const filterLinkId = url.searchParams.get('linkId') || null;
 	if (filterLinkId) {
 		conditions.push('re.link_id = ?');
 		bindings.push(filterLinkId);
 	}
+
+	const filterSource = url.searchParams.get('utmSource') || null;
 	if (filterSource) {
 		conditions.push('re.utm_source = ?');
 		bindings.push(filterSource);
 	}
+
+	const filterMedium = url.searchParams.get('utmMedium') || null;
 	if (filterMedium) {
 		conditions.push('re.utm_medium = ?');
 		bindings.push(filterMedium);
 	}
+
+	const filterCampaign = url.searchParams.get('utmCampaign') || null;
 	if (filterCampaign) {
 		conditions.push('re.utm_campaign = ?');
 		bindings.push(filterCampaign);
 	}
+
+	const filterTerm = url.searchParams.get('utmTerm') || null;
 	if (filterTerm) {
 		conditions.push('re.utm_term = ?');
 		bindings.push(filterTerm);
 	}
+	
+	const filterContent = url.searchParams.get('utmContent') || null;
 	if (filterContent) {
 		conditions.push('re.utm_content = ?');
 		bindings.push(filterContent);
@@ -57,9 +58,11 @@ export const load: PageServerLoad = async ({ platform, url }) => {
 		.all<LinkOption>();
 
 	const totalEvents = countResult?.total ?? 0;
-	const totalPages = Math.max(1, Math.ceil(totalEvents / PAGE_SIZE));
-	const currentPage = Math.min(page, totalPages);
-	const offset = (currentPage - 1) * PAGE_SIZE;
+	const { currentPage, totalPages, offset, limit } = paginate(
+		getRequestedPage(url),
+		totalEvents,
+		PAGE_SIZE
+	);
 
 	const events = await db
 		.prepare(
@@ -83,7 +86,7 @@ export const load: PageServerLoad = async ({ platform, url }) => {
 				ORDER BY re.requested_at DESC
 				LIMIT ? OFFSET ?`
 		)
-		.bind(...bindings, PAGE_SIZE, offset)
+		.bind(...bindings, limit, offset)
 		.all<VisitEvent>();
 
 	return {
