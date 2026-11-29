@@ -1,4 +1,5 @@
 import { campaignConstraints } from './campaignConstraints';
+import { getString } from '$lib/forms';
 
 export type CampaignForm = {
 	name: string;
@@ -9,12 +10,6 @@ type CampaignFormErrors = {
 	name?: string;
 	notes?: string;
 };
-
-function getString(form: FormData, key: string): string {
-	const value = form.get(key);
-	if (!value || typeof value !== 'string') return '';
-	return value.trim();
-}
 
 export function getCampaignForm(data: FormData): CampaignForm {
 	return {

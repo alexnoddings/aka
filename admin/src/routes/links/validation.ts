@@ -1,4 +1,5 @@
 import { linkConstraints } from '$/routes/links/linkConstraints';
+import { getString } from '$lib/forms';
 
 type Form = {
 	slug: string;
@@ -11,13 +12,6 @@ type FormErrors = {
 	destination?: string;
 	notes?: string;
 };
-
-function getString(form: FormData, key: string) {
-	const value = form.get(key);
-	if (!value) return '';
-	if (typeof value !== 'string') return '';
-	return value.trim();
-}
 
 export function getForm(data: FormData) {
 	return {
