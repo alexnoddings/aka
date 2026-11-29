@@ -65,7 +65,7 @@ export function makeDateRelativeShort(datetime?: string) {
 
 	const now = new Date();
 	const value = new Date(datetime);
-	const diff = now - value;
+	const diff = now.valueOf() - value.valueOf();
 
 	const years = Math.floor(diff / oneYear);
 	if (years > 0) {
