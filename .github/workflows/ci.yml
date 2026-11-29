@@ -90,10 +90,6 @@ jobs:
         working-directory: web
         run: npx wrangler deploy --env production
 
-      - name: Build admin
-        working-directory: admin
-        run: npm run build
-
       - name: Deploy admin
         working-directory: admin
         run: npx wrangler deploy --env production
