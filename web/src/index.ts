@@ -1,4 +1,5 @@
 import { recordRedirectEvent } from './events';
+import { deleteOldRedirectEvents, RETENTION_PERIOD } from './retention';
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -8,6 +9,11 @@ export default {
 			console.error('Unhandled error', error);
 			return Response.json({ error: 'Internal server error' }, { status: 500 });
 		}
+	}
+
+	async scheduled(controller, env): Promise<void> {
+		const deleted = await deleteOldRedirectEvents(env, new Date(controller.scheduledTime));
+		console.log(`Deleted ${deleted} redirect events older than ${RETENTION_PERIOD}.`);
 	}
 } satisfies ExportedHandler<Env>;
 

@@ -8,6 +8,10 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	// Cleans up old redirect events
+	"triggers": {
+		"crons": ["0 3 * * *"]
+	},
 	"d1_databases": [
 		{
 			"binding": "aka",
