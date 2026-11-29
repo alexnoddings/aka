@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    name: ${{ matrix.project }}
+    name: build ${{ matrix.project }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -64,6 +64,10 @@ jobs:
         run: |
           npm ci --prefix web
           npm ci --prefix admin
+
+      - name: Build admin
+        working-directory: admin
+        run: npm run build
 
       - name: Check environment variables
         run: |
