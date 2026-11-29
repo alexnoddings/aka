@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
+import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ platform }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaigns = await db
 		.prepare(

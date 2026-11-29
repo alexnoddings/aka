@@ -5,10 +5,10 @@ import {
 	getCampaignForm,
 	validateCampaignForm
 } from '$/routes/campaigns/validation';
+import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ params, platform }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaign = await db
 		.prepare(`SELECT id, name, notes FROM campaigns WHERE id=?`)
@@ -20,8 +20,7 @@ export const load: PageServerLoad = async ({ params, platform }) => {
 
 export const actions = {
 	default: async ({ request, platform, params }) => {
-		const db = platform?.env.aka;
-		if (!db) throw Error('database unavailable');
+		const db = getDb(platform);
 
 		if (!(await campaignIdExists(params.id, db))) {
 			return fail(404, { errors: { id: 'Campaign not found' } });

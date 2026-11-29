@@ -1,12 +1,10 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { getExistingSlugId, getForm, idExists, validateForm } from '$/routes/links/validation';
+import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ params, platform }) => {
-	const db = platform?.env.aka;
-	if (!db) {
-		throw Error('database unavailable');
-	}
+	const db = getDb(platform);
 
 	const id = params.id;
 	const link = await db
@@ -27,11 +25,7 @@ type Link = {
 export const actions = {
 	default: async ({ request, platform, params }) => {
 		const id = params.id;
-
-		const db = platform?.env.aka;
-		if (!db) {
-			throw Error('database unavailable');
-		}
+		const db = getDb(platform);
 
 		const data = await request.formData();
 		const publicSlug = data.get('publicSlug') === 'on';

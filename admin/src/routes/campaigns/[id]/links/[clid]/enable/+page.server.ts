@@ -1,9 +1,9 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
+import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ params, platform }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaignLink = await db
 		.prepare(
@@ -20,8 +20,7 @@ export const load: PageServerLoad = async ({ params, platform }) => {
 
 export const actions = {
 	default: async ({ platform, params }) => {
-		const db = platform?.env.aka;
-		if (!db) throw Error('database unavailable');
+		const db = getDb(platform);
 
 		const exists = await db
 			.prepare(

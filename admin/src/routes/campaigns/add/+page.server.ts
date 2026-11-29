@@ -1,11 +1,11 @@
 import { type Actions, fail, redirect } from '@sveltejs/kit';
 import { getCampaignForm, validateCampaignForm } from '$/routes/campaigns/validation';
 import { generateId } from '$lib/id';
+import { getDb } from '$lib/server/db';
 
 export const actions = {
 	default: async ({ request, platform }) => {
-		const db = platform?.env.aka;
-		if (!db) throw Error('database unavailable');
+		const db = getDb(platform);
 
 		const data = await request.formData();
 		const form = getCampaignForm(data);

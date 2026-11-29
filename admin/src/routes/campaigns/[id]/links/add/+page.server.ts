@@ -3,13 +3,13 @@ import { fail, redirect } from '@sveltejs/kit';
 import { campaignIdExists } from '$/routes/campaigns/validation';
 import { generateCampaignSlug } from '$lib/slug';
 import { generateId } from '$lib/id';
+import { getDb } from '$lib/server/db';
 
 // Unlikely to hit this many links currently, but future proofs against sending too many bound parameters to D1
 const ID_CHUNK_SIZE = 90;
 
 export const load: PageServerLoad = async ({ params, platform }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaign = await db
 		.prepare(`SELECT id, name FROM campaigns WHERE id=?`)
@@ -90,8 +90,7 @@ async function getAvailableLinkIds(
 
 export const actions = {
 	default: async ({ request, platform, params }) => {
-		const db = platform?.env.aka;
-		if (!db) throw Error('database unavailable');
+		const db = getDb(platform);
 
 		const data = await request.formData();
 		const linkIds = getSelectedLinkIds(data);

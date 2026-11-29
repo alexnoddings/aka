@@ -1,10 +1,10 @@
 import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { campaignIdExists } from '$/routes/campaigns/validation';
+import { getDb } from '$lib/server/db';
 
 export const load: PageServerLoad = async ({ params, platform }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaign = await db
 		.prepare(`SELECT id, name FROM campaigns WHERE id=?`)
@@ -16,8 +16,7 @@ export const load: PageServerLoad = async ({ params, platform }) => {
 
 export const actions = {
 	default: async ({ platform, params }) => {
-		const db = platform?.env.aka;
-		if (!db) throw Error('database unavailable');
+		const db = getDb(platform);
 
 		if (!(await campaignIdExists(params.id, db))) {
 			return fail(404, { errors: { id: 'Campaign not found' } });

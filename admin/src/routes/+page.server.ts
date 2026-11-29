@@ -1,10 +1,8 @@
 import type { PageServerLoad } from './$types';
+import { getDb } from '$lib/server/db';
 
 export const load = (async ({ platform }) => {
-	const db = platform?.env.aka;
-	if (!db) {
-		throw Error('database unavailable');
-	}
+	const db = getDb(platform);
 
 	const today = new Date();
 

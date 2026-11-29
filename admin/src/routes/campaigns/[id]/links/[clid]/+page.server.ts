@@ -1,10 +1,10 @@
 import type { PageServerLoad } from './$types';
+import { getDb } from '$lib/server/db';
 
 const PAGE_SIZE = 35;
 
 export const load: PageServerLoad = async ({ platform, params, url }) => {
-	const db = platform?.env.aka;
-	if (!db) throw Error('database unavailable');
+	const db = getDb(platform);
 
 	const campaignLink = await db
 		.prepare(
