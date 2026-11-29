@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionData } from './$types';
-	import { campaignConstraints } from '$/routes/campaigns/campaignConstraints.ts';
+	import { campaignConstraints } from '$/routes/campaigns/campaignConstraints';
 
 	interface Props {
 		form: ActionData;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
-	import { linkConstraints } from '$/routes/links/linkConstraints.ts';
+	import { linkConstraints } from '$/routes/links/linkConstraints';
 	import { untrack } from 'svelte';
 
 	interface Props {

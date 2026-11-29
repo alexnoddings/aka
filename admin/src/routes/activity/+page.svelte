@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { makeDateRelativeLong } from '$lib/format.ts';
+	import { makeDateRelativeLong } from '$lib/format';
 	import Pagination from '$/components/Pagination.svelte';
 	import OcticonClock from '$/icons/OcticonClock.svelte';
 	import OcticonLocation from '$/icons/OcticonLocation.svelte';

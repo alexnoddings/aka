@@ -6,7 +6,7 @@
 	import OcticonCheckCircleLg from '$/icons/OcticonCheckCircleLg.svelte';
 	import OcticonXCircleLg from '$/icons/OcticonXCircleLg.svelte';
 	import OcticonChevronRight from '$/icons/OcticonChevronRight.svelte';
-	import { makeDateRelativeLong, makeDateRelativeShort } from '$/lib/format.ts';
+	import { makeDateRelativeLong, makeDateRelativeShort } from '$/lib/format';
 
 	interface Props {
 		data: PageData;

@@ -8,7 +8,7 @@
 	import OcticonXCircleLg from '$/icons/OcticonXCircleLg.svelte';
 	import CopySlug from '$/components/CopySlug.svelte';
 	import ExportJsonDialog from '$/components/ExportJsonDialog.svelte';
-	import { makeDateRelativeLong, makeDateRelativeShort } from '$lib/format.ts';
+	import { makeDateRelativeLong, makeDateRelativeShort } from '$lib/format';
 
 	interface Props {
 		data: PageData;
