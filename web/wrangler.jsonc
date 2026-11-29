@@ -23,6 +23,7 @@
 	],
 	"env": {
 		"production": {
+			"name": "aka",
 			"d1_databases": [
 				{
 					"binding": "aka",

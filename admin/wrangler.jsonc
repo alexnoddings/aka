@@ -22,6 +22,7 @@
 	],
 	"env": {
 		"production": {
+			"name": "aka-admin",
 			"d1_databases": [
 				{
 					"binding": "aka",
