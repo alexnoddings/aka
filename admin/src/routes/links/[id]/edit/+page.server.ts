@@ -43,7 +43,7 @@ export const actions = {
 			return fail(404, { ...form, publicSlug, errors: notFoundErrors });
 		}
 
-		const errors = await validateForm(form, db);
+		const errors = await validateForm(form);
 		if (errors) {
 			return fail(400, { ...form, publicSlug, errors });
 		}

@@ -22,7 +22,7 @@ export function getForm(data: FormData) {
 	};
 }
 
-export async function validateForm(form: Form, aka: D1Database): Promise<FormErrors | undefined> {
+export async function validateForm(form: Form): Promise<FormErrors | undefined> {
 	if (form.slug) {
 		if (form.slug.length > linkConstraints.slug.maxLength) {
 			return { slug: `Slug must be ${linkConstraints.slug.maxLength} characters or less` };

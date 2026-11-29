@@ -17,7 +17,7 @@ export const actions = {
 		const form = getForm(data);
 		if (!publicSlug) form.slug = '';
 
-		const errors = await validateForm(form, db);
+		const errors = await validateForm(form);
 		if (errors) {
 			return fail(400, { ...form, publicSlug, errors });
 		}
